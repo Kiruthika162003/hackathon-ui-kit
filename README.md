@@ -14,6 +14,14 @@ upload, a Run button, then a headline label, a confidence percent, a summary,
 a table and a bar chart. All four call the same function, so you change the
 model once and every UI follows.
 
+## Scan to open this repo
+
+<img src="docs/qr.png" alt="QR code that opens this repository" width="200">
+
+https://github.com/Kiruthika162003/hackathon-ui-kit
+
+Put the QR on a slide or a poster; the file is `docs/qr.png`.
+
 ## Quickstart (3 commands)
 
 ```powershell
@@ -108,6 +116,50 @@ hackathon-ui-kit/
 ```
 
 Each adapter is under 90 lines on purpose. Read one, and you have read them all.
+
+## Copy-paste this prompt into Antigravity and you get the same UI
+
+Open Antigravity, add an empty folder as a project, paste the prompt below into
+the chat box and send it. The agent builds the same four UIs from scratch. Then
+use the follow-up prompts in [`PROMPT.md`](PROMPT.md) to make it yours.
+
+```text
+Build me a reusable hackathon UI kit in Python.
+
+Goal: a team should be able to clone it, replace ONE function with their model,
+and get a clean demo UI in whichever framework they already know.
+
+Requirements:
+- A shared/ folder with:
+  - theme.py: app name, tagline, team, accent colour, footer. Read from
+    environment variables with sensible defaults so branding is a one-line change.
+  - demo_logic.py: a single function run_model(text, intensity, rows) that returns
+    a dict with label, score (0..1), summary, details (list of dicts for a table)
+    and chart (dict of category to value). Ship a dependency-free toy
+    implementation so the UIs work out of the box, and document the contract in
+    the docstring.
+- Four thin UI adapters that all call that one function and look the same:
+  - streamlit_app/app.py (sidebar for settings, two-column input/result, metrics,
+    dataframe, bar chart)
+  - flask_app/app.py (HTML form + /api/run JSON endpoint + /health)
+  - fastapi_app/main.py (same page as Flask, typed /api/run with pydantic, /docs
+    for free)
+  - gradio_app/app.py (Blocks layout, ready for a Hugging Face Space)
+- Flask and FastAPI must share the same Jinja templates and CSS from
+  shared/templates and shared/static, so there is one place to restyle.
+- Every UI has: a text box, a 1-10 slider, an optional CSV upload, a Run button,
+  then a headline label, a confidence percent, a one-line summary, a table and a
+  bar chart.
+- run.ps1 and run.sh that take streamlit|flask|gradio|fastapi.
+- Per-framework requirements.txt plus one root requirements.txt.
+- A README with: quickstart, a table of the four run commands and ports, how to
+  plug in your model, how to brand it, and a deploy cheat-sheet.
+- Keep each adapter under 100 lines. No build step, no JavaScript framework,
+  no database. Python 3.10+.
+
+Then start all four servers, hit each one over HTTP, and fix anything that fails
+before you report back.
+```
 
 ## How this kit was made, and how to extend it with Antigravity
 

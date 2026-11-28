@@ -9,42 +9,46 @@ folder open.
 
 ## 1. The prompt that built this kit
 
-> Build me a reusable hackathon UI kit in Python.
->
-> Goal: a team should be able to clone it, replace ONE function with their
-> model, and get a clean demo UI in whichever framework they already know.
->
-> Requirements:
-> - A `shared/` folder with:
->   - `theme.py`: app name, tagline, team, accent colour, footer. Read from
->     environment variables with sensible defaults so branding is a one-line
->     change.
->   - `demo_logic.py`: a single function `run_model(text, intensity, rows)`
->     that returns a dict with `label`, `score` (0..1), `summary`,
->     `details` (list of dicts for a table) and `chart` (dict of category to
->     value). Ship a dependency-free toy implementation so the UIs work out
->     of the box, and document the contract in the docstring.
-> - Four thin UI adapters that all call that one function and look the same:
->   - `streamlit_app/app.py` (sidebar for settings, two-column input/result,
->     metrics, dataframe, bar chart)
->   - `flask_app/app.py` (HTML form + `/api/run` JSON endpoint + `/health`)
->   - `fastapi_app/main.py` (same page as Flask, typed `/api/run` with
->     pydantic, `/docs` for free)
->   - `gradio_app/app.py` (Blocks layout, ready for a Hugging Face Space)
-> - Flask and FastAPI must share the same Jinja templates and CSS from
->   `shared/templates` and `shared/static`, so there is one place to restyle.
-> - Every UI has: a text box, a 1-10 slider, an optional CSV upload, a Run
->   button, then a headline label, a confidence percent, a one-line summary,
->   a table and a bar chart.
-> - `run.ps1` and `run.sh` that take `streamlit|flask|gradio|fastapi`.
-> - Per-framework `requirements.txt` plus one root `requirements.txt`.
-> - A README with: quickstart, a table of the four run commands and ports,
->   how to plug in your model, how to brand it, deploy cheat-sheet.
-> - Keep each adapter under 100 lines. No build step, no JavaScript
->   framework, no database. Python 3.10+.
->
-> Then start all four servers, hit each one over HTTP, and fix anything that
-> fails before you report back.
+Copy-paste this into Antigravity (or any coding agent) with an empty folder
+open as the project, and you get the same UI kit.
+
+```text
+Build me a reusable hackathon UI kit in Python.
+
+Goal: a team should be able to clone it, replace ONE function with their model,
+and get a clean demo UI in whichever framework they already know.
+
+Requirements:
+- A shared/ folder with:
+  - theme.py: app name, tagline, team, accent colour, footer. Read from
+    environment variables with sensible defaults so branding is a one-line change.
+  - demo_logic.py: a single function run_model(text, intensity, rows) that returns
+    a dict with label, score (0..1), summary, details (list of dicts for a table)
+    and chart (dict of category to value). Ship a dependency-free toy
+    implementation so the UIs work out of the box, and document the contract in
+    the docstring.
+- Four thin UI adapters that all call that one function and look the same:
+  - streamlit_app/app.py (sidebar for settings, two-column input/result, metrics,
+    dataframe, bar chart)
+  - flask_app/app.py (HTML form + /api/run JSON endpoint + /health)
+  - fastapi_app/main.py (same page as Flask, typed /api/run with pydantic, /docs
+    for free)
+  - gradio_app/app.py (Blocks layout, ready for a Hugging Face Space)
+- Flask and FastAPI must share the same Jinja templates and CSS from
+  shared/templates and shared/static, so there is one place to restyle.
+- Every UI has: a text box, a 1-10 slider, an optional CSV upload, a Run button,
+  then a headline label, a confidence percent, a one-line summary, a table and a
+  bar chart.
+- run.ps1 and run.sh that take streamlit|flask|gradio|fastapi.
+- Per-framework requirements.txt plus one root requirements.txt.
+- A README with: quickstart, a table of the four run commands and ports, how to
+  plug in your model, how to brand it, and a deploy cheat-sheet.
+- Keep each adapter under 100 lines. No build step, no JavaScript framework,
+  no database. Python 3.10+.
+
+Then start all four servers, hit each one over HTTP, and fix anything that fails
+before you report back.
+```
 
 ---
 
