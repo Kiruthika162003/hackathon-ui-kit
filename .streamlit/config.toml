@@ -1,0 +1,10 @@
+# Streamlit reads this from the folder you run `streamlit run` in (the repo root).
+# Keep primaryColor in sync with "accent" in shared/theme.py.
+[theme]
+primaryColor = "#6d28d9"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false

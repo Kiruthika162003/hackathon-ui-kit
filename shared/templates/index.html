@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Input</h2>
+  <form method="post" action="/run" enctype="multipart/form-data">
+    <label for="text">Your text</label>
+    <textarea id="text" name="text" placeholder="I love this hackathon, the wifi is slow but the team is great">{{ form.text }}</textarea>
+
+    <label for="intensity">Intensity: <span id="intensity-val">{{ form.intensity }}</span>/10</label>
+    <input id="intensity" name="intensity" type="range" min="1" max="10" value="{{ form.intensity }}"
+           oninput="document.getElementById('intensity-val').textContent = this.value">
+
+    <label for="csv_file">Optional CSV</label>
+    <input id="csv_file" name="csv_file" type="file" accept=".csv">
+
+    <button type="submit">Run</button>
+  </form>
+  <p class="empty" style="margin-top:14px">Swap the model in <code>shared/demo_logic.py</code>. This page will not change.</p>
+</section>
+
+<section class="card">
+  <h2>Result</h2>
+  {% if result %}
+    <div class="metrics">
+      <div class="metric"><div class="k">Label</div><div class="v">{{ result.label }}</div></div>
+      <div class="metric"><div class="k">Confidence</div><div class="v">{{ "%.0f"|format(result.score * 100) }}%</div></div>
+    </div>
+    <p class="summary">{{ result.summary }}</p>
+
+    {% if result.details %}
+    <table>
+      <thead><tr>{% for k in result.details[0].keys() %}<th>{{ k }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for row in result.details %}
+        <tr>{% for v in row.values() %}<td>{{ v }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+
+    {% set mx = result.chart.values() | max %}
+    <div class="bars">
+      {% for k, v in result.chart.items() %}
+      <div class="row">
+        <span>{{ k }}</span>
+        <div class="bar" style="width: {{ (v / mx * 100) if mx else 0 }}%"></div>
+        <span>{{ v }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">Results show up here after you press Run.</p>
+  {% endif %}
+</section>
+{% endblock %}

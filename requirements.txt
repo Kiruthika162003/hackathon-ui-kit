@@ -1,0 +1,10 @@
+# Install everything for all four UIs:  pip install -r requirements.txt
+# Or install only one framework from its own folder, e.g.  pip install -r streamlit_app/requirements.txt
+streamlit>=1.40
+flask>=3.0
+gradio>=5.0
+fastapi>=0.110
+uvicorn[standard]>=0.29
+jinja2>=3.1
+python-multipart>=0.0.9
+pandas>=2.0
