@@ -17,7 +17,7 @@ model once and every UI follows.
 ## Quickstart (3 commands)
 
 ```powershell
-git clone <this-repo> && cd hackathon-ui-kit
+git clone https://github.com/Kiruthika162003/hackathon-ui-kit.git; cd hackathon-ui-kit
 python -m venv .venv; .\.venv\Scripts\Activate.ps1; pip install -r requirements.txt
 .\run.ps1 streamlit
 ```
