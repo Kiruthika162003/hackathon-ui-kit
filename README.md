@@ -136,6 +136,8 @@ selector.
 
 If the agent runs it and reports a `Positive` label, your setup works.
 
+![Antigravity running the check on this repo](docs/antigravity.jpg)
+
 **4. Start the UI you want.** Ask the agent:
 
 > Start the Streamlit app with `.\run.ps1 streamlit` and give me the local URL.
