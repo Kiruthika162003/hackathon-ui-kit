@@ -123,16 +123,14 @@ are at https://antigravity.google):
 winget install --id Google.Antigravity -e
 ```
 
-**2. Open this folder in it.** Launch Antigravity from the Start menu and use
-File > Open Folder, or from inside the repo:
+**2. Open this folder as a project.** Launch Antigravity from the Start menu
+and sign in with your Google account when it asks. In the chat box at the
+bottom, click the project selector next to "This Computer" (it reads
+"No Project" at first), choose **New Project**, then **Add Folder**, and pick
+this repo. Passing the folder on the command line is ignored, so use the
+selector.
 
-```powershell
-& "$env:LOCALAPPDATA\Programs\antigravity\Antigravity.exe" .
-```
-
-Sign in with your Google account the first time it asks.
-
-**3. Run a simple command through the agent.** Open the agent panel and paste:
+**3. Run a simple command through the agent.** Type this into the chat box:
 
 > Run `python shared/demo_logic.py` and explain the output to me in two lines.
 
@@ -140,7 +138,7 @@ If the agent runs it and reports a `Positive` label, your setup works.
 
 **4. Start the UI you want.** Ask the agent:
 
-> Start the Streamlit app with `.\run.ps1 streamlit` and open it in the browser preview.
+> Start the Streamlit app with `.\run.ps1 streamlit` and give me the local URL.
 
 **5. Make it yours.** Use the follow-up prompts in [`PROMPT.md`](PROMPT.md)
 to swap in your model, add inputs, add a chat page, or prepare a deploy.
